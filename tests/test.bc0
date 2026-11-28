@@ -1,0 +1,54 @@
+C0 C0 FF EE       # magic number
+00 17             # version 11, arch = 1 (64 bits)
+
+00 00             # int pool count
+# int pool
+
+00 00             # string pool total size
+# string pool
+
+00 01             # function count
+# function_pool
+
+#<main>
+00                # number of arguments = 0
+00                # number of local variables = 0
+00 33             # code length = 51 bytes
+10 0F    # bipush 15          # 15
+10 01    # bipush 1           # 1
+10 0A    # bipush 10          # 10
+78       # ishl               # (1 << 10)
+10 18    # bipush 24          # 24
+64       # isub               # ((1 << 10) - 24)
+68       # imul               # (15 * ((1 << 10) - 24))
+10 7A    # bipush 122         # 122
+60       # iadd               # ((15 * ((1 << 10) - 24)) + 122)
+10 06    # bipush 6           # 6
+10 03    # bipush 3           # 3
+7E       # iand               # (6 & 3)
+60       # iadd               # (((15 * ((1 << 10) - 24)) + 122) + (6 & 3))
+10 06    # bipush 6           # 6
+10 03    # bipush 3           # 3
+80       # ior                # (6 | 3)
+60       # iadd               # ((((15 * ((1 << 10) - 24)) + 122) + (6 & 3)) + (6 | 3))
+10 06    # bipush 6           # 6
+10 03    # bipush 3           # 3
+82       # ixor               # (6 ^ 3)
+60       # iadd               # (((((15 * ((1 << 10) - 24)) + 122) + (6 & 3)) + (6 | 3)) + (6 ^ 3))
+10 01    # bipush 1           # 1
+10 05    # bipush 5           # 5
+78       # ishl               # (1 << 5)
+60       # iadd               # ((((((15 * ((1 << 10) - 24)) + 122) + (6 & 3)) + (6 | 3)) + (6 ^ 3)) + (1 << 5))
+10 11    # bipush 17          # 17
+10 05    # bipush 5           # 5
+6C       # idiv               # (17 / 5)
+60       # iadd               # (((((((15 * ((1 << 10) - 24)) + 122) + (6 & 3)) + (6 | 3)) + (6 ^ 3)) + (1 << 5)) + (17 / 5))
+10 06    # bipush 6           # 6
+10 07    # bipush 7           # 7
+70       # irem               # (6 % 7)
+60       # iadd               # ((((((((15 * ((1 << 10) - 24)) + 122) + (6 & 3)) + (6 | 3)) + (6 ^ 3)) + (1 << 5)) + (17 / 5)) + (6 % 7))
+B0       # return             # 
+
+00 00             # native count
+# native pool
+

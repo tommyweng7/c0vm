@@ -1,0 +1,17 @@
+/**************************************************************************/
+/*              COPYRIGHT Carnegie Mellon University 2026                 */
+/* Do not post this file or any derivative on a public site or repository */
+/* SOLO assignment: you may not work with other students or use AI tools  */
+/**************************************************************************/
+/* Author:
+*/
+int main () {
+  int n = 15122;
+  int i = 0; int k = 0;
+  while (k <= n) {
+    k += 2*i + 1;
+    i++;
+  }
+  return i-1;
+}
+

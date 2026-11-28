@@ -1,0 +1,1 @@
+A7 00 1A # goto +26           # goto <02:exit>
